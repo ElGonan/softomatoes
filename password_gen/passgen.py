@@ -4,9 +4,15 @@
 import string
 import random
 
-length = int(input("""
-Enter password length or enter "999" for valid only chars: 
+mode = int(input("""
+Choose mode:
+
+1.- Regular passgen
+2.- Valid Chars Only Passgen
+
 """))
+
+length = int(input("Enter password length: "))
 
 
 pwd = []
@@ -18,11 +24,8 @@ charsList += "," # just to break csv in case it leaks
 charsList += string.ascii_letters
 charsList += string.digits
 
-if length != 999:
+if mode != 2:
     charsList += string.punctuation
-else:
-    length = int(input("Enter the password lenght, now it does not contain punctuation: "))
-    
 
 # just in case, one more ingredient
 
@@ -33,5 +36,6 @@ for i in range(length):
     pwd.append(randomchar)
 
 print("The password is:")
+print()
 print("".join(pwd))
 
